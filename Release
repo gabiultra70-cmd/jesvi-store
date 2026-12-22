@@ -6,7 +6,7 @@ Codename: ios
 Architectures: iphoneos-arm64
 Components: main
 Description: Standalone Jesvi utilities
-Date: Tue, 22 Dec 2026 11:45:17 GMT
+Date: Tue, 22 Dec 2026 11:46:26 GMT
 SHA256:
  3a37a568dd2f4631f6dc6133abfbd312ccd82b5ec6583e8e3f81302563a3ed02 1814 Packages
  f011977fff3f067993f1d1d4641a5d195b21b057cf97bab4741ca98c2a0c6b8f 781 Packages.gz
