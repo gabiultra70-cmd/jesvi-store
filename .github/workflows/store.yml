@@ -1,0 +1,24 @@
+name: Build Jesvi Store
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  apps:
+    if: github.ref == 'refs/heads/main'
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py
+      - name: Publish Sileo packages
+        run: |
+          git config user.name "Jesvi Store"
+          git config user.email "319070123+gabiultra70-cmd@users.noreply.github.com"
+          git fetch origin packages || true
+          git add public
+          tree=$(git write-tree --prefix=public/)
+          if git rev-parse --verify origin/packages >/dev/null 2>&1; then
+            commit=$(git commit-tree "$tree" -p origin/packages -m "Publish $GITHUB_SHA")
+          else
+            commit=$(git commit-tree "$tree" -m "Publish $GITHUB_SHA")
+          fi
+          git push origin "$commit:refs/heads/packages"
