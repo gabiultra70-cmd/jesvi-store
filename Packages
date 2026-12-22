@@ -1,0 +1,39 @@
+Package: io.github.gabiultra70cmd.jesviwebcheck
+Name: Jesvi Web Check
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Section: Applications
+Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
+Author: Jesvi Store
+Description: Time an HTTPS request to example.com outside your browser.
+Depends: firmware (>= 15.0)
+Filename: ./JesviWebCheck_1.0.0.deb
+Size: 12604
+SHA256: 606179004a649fd3ee45f6c6eb5cf8ceae31e3bf93d7a795363d7e170fa3fed3
+
+Package: io.github.gabiultra70cmd.jesvifocus
+Name: Jesvi Focus
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Section: Applications
+Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
+Author: Jesvi Store
+Description: A simple 25 minute focus timer.
+Depends: firmware (>= 15.0)
+Filename: ./JesviFocus_1.0.0.deb
+Size: 11356
+SHA256: f51a16f50a54dc6da4372e7d07d087678e5071572f780b4cc804a90a2e1d39cc
+
+Package: io.github.gabiultra70cmd.jesvidistance
+Name: Jesvi Distance
+Architecture: iphoneos-arm64
+Version: 1.0.0
+Section: Applications
+Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
+Author: Jesvi Store
+Description: Convert kilometres to miles and metres offline.
+Depends: firmware (>= 15.0)
+Filename: ./JesviDistance_1.0.0.deb
+Size: 10160
+SHA256: 038a9394ae6c7419260971105d05d33a782b836776270f44bff8377311c5bfab
+

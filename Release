@@ -1,0 +1,14 @@
+Origin: Jesvi Store
+Label: Jesvi Store
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm64
+Components: main
+Description: Standalone Jesvi utilities
+Date: Tue, 22 Dec 2026 09:09:02 GMT
+SHA256:
+ e48ebeaa3809d6c4e635aa2cef7d3b459b8e60ef16b0887b70d2d467d5b41099 1316 Packages
+ 1c7f16dbfe70518ee78fab0c45ea2016decfe1f9b6e90f5e78347e18b78014a0 537 Packages.gz
+ 442e32a1e2b0b891c30cb2184178aec1fb84c16f1b5b73b1da8a878c1b56264b 644 Packages.bz2
+ e3febe7bc73347c5c2e4e164f877fe3c94181f26ed7039aaf9ac6cc4f766923d 604 Packages.xz
