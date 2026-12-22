@@ -1,5 +1,8 @@
 name: Build Jesvi Store
-on: [push, workflow_dispatch]
+on:
+  push:
+    paths: [App.m, build.py, .github/workflows/store.yml]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:

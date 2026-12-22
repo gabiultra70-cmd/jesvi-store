@@ -1,0 +1,31 @@
+name: Check published Sileo packages
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  unpack:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: packages
+          persist-credentials: false
+      - name: Check archive, clean install, reinstall and removal in disposable roots
+        run: |
+          set -eu
+          for file in *.deb; do
+            dpkg-deb --info "$file"
+            dpkg-deb --contents "$file"
+            id=$(dpkg-deb -f "$file" Package)
+            root=$(mktemp -d)
+            mkdir -p "$root/var/lib/dpkg"/{updates,info,triggers} "$root/var/jb/Applications"
+            touch "$root/var/lib/dpkg/status"
+            test -z "$(dpkg-deb -f "$file" Depends)"
+            dpkg-deb -e "$file" "$root/control"
+            test "$(find "$root/control" -type f | wc -l)" = 1
+            dpkg --root="$root" --force-not-root --add-architecture iphoneos-arm64
+            dpkg --root="$root" --force-not-root -i "$file"
+            dpkg --root="$root" --force-not-root -i "$file"
+            find "$root/var/jb/Applications/" -name Info.plist | grep -q '.app/Info.plist'
+            dpkg --root="$root" --force-not-root --purge "$id"
+          done
