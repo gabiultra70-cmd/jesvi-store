@@ -7,13 +7,13 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - run: python3 build.py
       - name: Publish Sileo packages
         run: |
           git config user.name "Jesvi Store"
           git config user.email "319070123+gabiultra70-cmd@users.noreply.github.com"
-          git fetch origin packages || true
+          git fetch origin refs/heads/packages:refs/remotes/origin/packages
           git add public
           tree=$(git write-tree --prefix=public/)
           if git rev-parse --verify origin/packages >/dev/null 2>&1; then

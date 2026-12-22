@@ -6,7 +6,15 @@ out.mkdir(exist_ok=True)
 def archive(files):
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode='w',format=tarfile.USTAR_FORMAT) as tar:
+        dirs = set()
         for path, data, mode in files:
+            for parent in reversed(P(path).parents):
+                if parent in dirs:
+                    continue
+                dirs.add(parent)
+                directory = tarfile.TarInfo('./' if parent == P('.') else './'+str(parent)+'/')
+                directory.type, directory.mode = tarfile.DIRTYPE, 0o755
+                tar.addfile(directory)
             meta = tarfile.TarInfo('./'+path)
             meta.size, meta.mode = len(data), mode
             tar.addfile(meta,io.BytesIO(data))
@@ -29,7 +37,7 @@ idx=''
 for i,(title,desc) in enumerate([('Web Check','Time an HTTPS request to example.com outside your browser.'),('Focus','A simple 25 minute focus timer.'),('Distance','Convert kilometres to miles and metres offline.')]):
     name='Jesvi'+title.replace(' ','')
     ident='io.github.gabiultra70cmd.'+name.lower()
-    version='1.0.0'
+    version='1.0.1'
     subprocess.run(['xcrun','--sdk','iphoneos','clang','-target','arm64-apple-ios15.0','-Os','-fobjc-arc',f'-DAPP={i}','App.m','-framework','Foundation','-framework','UIKit','-o',name],check=True)
     subprocess.run(['codesign','--force','--sign','-','--identifier',ident,name],check=True)
     subprocess.run(['codesign','--verify',name],check=True)
@@ -46,12 +54,12 @@ Section: Applications
 Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
 Author: Jesvi Store
 Description: {desc}
-Depends: firmware (>= 15.0)
+Installed-Size: {sum((len(data)+1023)//1024 for _,data,_ in files)}
 '''
     deb=b'!<arch>\n'+member('debian-binary',b'2.0\n')+member('control.tar.xz',archive([('control',control.encode(),0o644)]))+member('data.tar.xz',archive(files))
-    filename=f'{name}_{version}.deb'
+    filename=f'{ident}_{version}_iphoneos-arm64.deb'
     (out/filename).write_bytes(deb)
-    idx+=control+f'Filename: ./{filename}\nSize: {len(deb)}\nSHA256: {hashlib.sha256(deb).hexdigest()}\n\n'
+    idx+=control+f'Filename: {filename}\nSize: {len(deb)}\nSHA256: {hashlib.sha256(deb).hexdigest()}\nSHA512: {hashlib.sha512(deb).hexdigest()}\n\n'
 raw=idx.encode()
 release='Origin: Jesvi Store\nLabel: Jesvi Store\nSuite: stable\nVersion: 1.0\nCodename: ios\nArchitectures: iphoneos-arm64\nComponents: main\nDescription: Standalone Jesvi utilities\nDate: '+email.utils.formatdate(usegmt=True)+'\nSHA256:\n'
 for ext,data in [('',raw),('.gz',gzip.compress(raw)),('.bz2',bz2.compress(raw)),('.xz',lzma.compress(raw))]:
