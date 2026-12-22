@@ -9,7 +9,8 @@ def archive(files):
         dirs = set()
         for path, data, mode in files:
             for parent in reversed(P(path).parents):
-                if parent in dirs:
+                # The rootless bootstrap owns these paths, which can be symlinks.
+                if parent in dirs or str(parent) in ('var','var/jb'):
                     continue
                 dirs.add(parent)
                 directory = tarfile.TarInfo('./' if parent == P('.') else './'+str(parent)+'/')
@@ -37,7 +38,7 @@ idx=''
 for i,(title,desc) in enumerate([('Web Check','Time an HTTPS request to example.com outside your browser.'),('Focus','A simple 25 minute focus timer.'),('Distance','Convert kilometres to miles and metres offline.')]):
     name='Jesvi'+title.replace(' ','')
     ident='io.github.gabiultra70cmd.'+name.lower()
-    version='1.0.1'
+    version='1.0.2'
     subprocess.run(['xcrun','--sdk','iphoneos','clang','-target','arm64-apple-ios15.0','-Os','-fobjc-arc',f'-DAPP={i}','App.m','-framework','Foundation','-framework','UIKit','-o',name],check=True)
     subprocess.run(['codesign','--force','--sign','-','--identifier',ident,name],check=True)
     subprocess.run(['codesign','--verify',name],check=True)
@@ -60,6 +61,37 @@ Installed-Size: {sum((len(data)+1023)//1024 for _,data,_ in files)}
     filename=f'{ident}_{version}_iphoneos-arm64.deb'
     (out/filename).write_bytes(deb)
     idx+=control+f'Filename: {filename}\nSize: {len(deb)}\nSHA256: {hashlib.sha256(deb).hexdigest()}\nSHA512: {hashlib.sha512(deb).hexdigest()}\n\n'
+ident='local.jesvi.z3s.statusbar14pro'
+version='1.0.1'
+control=f'''Package: {ident}
+Name: Jesvi 14 Pro Status Bar
+Architecture: iphoneos-arm64
+Version: {version}
+Section: Tweaks
+Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
+Author: Jesvi Store
+Installed-Size: 8
+Description: iPhone 14 Pro layout for Jesvi iOS on the S20 Ultra with island=1.
+ Respring after installing or removing. Protects existing manual presets.
+'''
+guard=b'''#!/var/jb/bin/sh
+set -eu
+if [ "$1" = install ] && [ -z "${2:-}" ]; then
+    for path in /var/jb/etc/redwood-island.conf /var/jb/etc/redwood-statusbar.conf; do
+        if [ -e "$path" ] || [ -L "$path" ]; then
+            echo "Existing preset at $path. Back up and move it before installing." >&2
+            exit 1
+        fi
+    done
+fi
+exit 0
+'''
+files=[('var/jb/etc/redwood-island.conf',b'y=5 w=125 h=36.667 lh=0 lw=0\n',0o644),
+       ('var/jb/etc/redwood-statusbar.conf',b'lead=0 trail=0 notch=125 cut=0 icons=1 bolt=1\n',0o644)]
+deb=b'!<arch>\n'+member('debian-binary',b'2.0\n')+member('control.tar.xz',archive([('control',control.encode(),0o644),('preinst',guard,0o755)]))+member('data.tar.xz',archive(files))
+filename=f'{ident}_{version}_iphoneos-arm64.deb'
+(out/filename).write_bytes(deb)
+idx+=control+f'Filename: {filename}\nSize: {len(deb)}\nSHA256: {hashlib.sha256(deb).hexdigest()}\nSHA512: {hashlib.sha512(deb).hexdigest()}\n\n'
 raw=idx.encode()
 release='Origin: Jesvi Store\nLabel: Jesvi Store\nSuite: stable\nVersion: 1.0\nCodename: ios\nArchitectures: iphoneos-arm64\nComponents: main\nDescription: Standalone Jesvi utilities\nDate: '+email.utils.formatdate(usegmt=True)+'\nSHA256:\n'
 for ext,data in [('',raw),('.gz',gzip.compress(raw)),('.bz2',bz2.compress(raw)),('.xz',lzma.compress(raw))]:
@@ -67,4 +99,4 @@ for ext,data in [('',raw),('.gz',gzip.compress(raw)),('.bz2',bz2.compress(raw)),
     (out/file).write_bytes(data)
     release+=f' {hashlib.sha256(data).hexdigest()} {len(data)} {file}\n'
 (out/'Release').write_text(release)
-(out/'index.html').write_text('<meta name="viewport" content="width=device-width"><title>Jesvi Store</title><body style="font:18px system-ui;margin:10%;color:#18355b"><h1>Jesvi Store</h1><p>Web Check · Focus · Distance</p><a href="sileo://source/https://gabiultra70-cmd.github.io/jesvi-store/">Add to Sileo</a></body>')
+(out/'index.html').write_text('<meta name="viewport" content="width=device-width"><title>Jesvi Store</title><body style="font:18px system-ui;margin:10%;color:#18355b"><h1>Jesvi Store</h1><p>Web Check · Focus · Distance · 14 Pro Status Bar</p><a href="sileo://source/https://gabiultra70-cmd.github.io/jesvi-store/">Add to Sileo</a></body>')

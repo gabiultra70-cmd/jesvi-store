@@ -22,10 +22,25 @@ jobs:
             touch "$root/var/lib/dpkg/status"
             test -z "$(dpkg-deb -f "$file" Depends)"
             dpkg-deb -e "$file" "$root/control"
-            test "$(find "$root/control" -type f | wc -l)" = 1
-            dpkg --root="$root" --force-not-root --add-architecture iphoneos-arm64
-            dpkg --root="$root" --force-not-root -i "$file"
-            dpkg --root="$root" --force-not-root -i "$file"
-            find "$root/var/jb/Applications/" -name Info.plist | grep -q '.app/Info.plist'
-            dpkg --root="$root" --force-not-root --purge "$id"
+            sudo dpkg --root="$root" --add-architecture iphoneos-arm64
+            if [[ "$id" == local.jesvi.z3s.statusbar14pro ]]; then
+              mkdir -p "$root/var/jb/bin" "$root/var/jb/etc"
+              cp /bin/dash "$root/var/jb/bin/sh"
+              ldd /bin/dash | awk '/=> \// {print $3} /^\s*\// {print $1}' | xargs -I{} cp --parents {} "$root"
+              echo custom > "$root/var/jb/etc/redwood-island.conf"
+              if sudo dpkg --root="$root" -i "$file"; then exit 1; fi
+              grep -qx custom "$root/var/jb/etc/redwood-island.conf"
+              mv "$root/var/jb/etc/redwood-island.conf" "$root/saved"
+            fi
+            sudo dpkg --root="$root" -i "$file"
+            sudo dpkg --root="$root" -i "$file"
+            if [[ "$id" == local.jesvi.z3s.statusbar14pro ]]; then
+              grep -q 'w=125' "$root/var/jb/etc/redwood-island.conf"
+              grep -q 'icons=1' "$root/var/jb/etc/redwood-statusbar.conf"
+            else
+              find "$root/var/jb/Applications/" -name Info.plist | grep -q '.app/Info.plist'
+            fi
+            sudo dpkg --root="$root" --purge "$id"
+            test ! -f "$root/var/jb/etc/redwood-island.conf"
+            test ! -f "$root/var/jb/etc/redwood-statusbar.conf"
           done
