@@ -1,42 +1,57 @@
 Package: io.github.gabiultra70cmd.jesviwebcheck
 Name: Jesvi Web Check
 Architecture: iphoneos-arm64
-Version: 1.0.1
+Version: 1.0.2
 Section: Applications
 Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
 Author: Jesvi Store
 Description: Time an HTTPS request to example.com outside your browser.
 Installed-Size: 98
-Filename: io.github.gabiultra70cmd.jesviwebcheck_1.0.1_iphoneos-arm64.deb
-Size: 12660
-SHA256: aac27d11a806b5477abd35d6e97b6d5e5237164faa14dc8023b79d575979d87c
-SHA512: eb77d70511db52cd181509be7dd7ed606f23865497ca4fa46e49c437ae059313834322a7d915b38884bfc49e18be30f666d1678c402a157de9ec38551929432e
+Filename: io.github.gabiultra70cmd.jesviwebcheck_1.0.2_iphoneos-arm64.deb
+Size: 12652
+SHA256: a892835ac2ed5a82d012b82bbc7b349b4c862daed436b15e8d0923b7b002307b
+SHA512: 3ab7e20df9ca6fb264f3e9aea6d424f24fd6bce9a45e8a073d4ec42db6b40ccda4858a2cce90904baffa1e9bb461c811193117ec242429f9d2c32cbf897ad302
 
 Package: io.github.gabiultra70cmd.jesvifocus
 Name: Jesvi Focus
 Architecture: iphoneos-arm64
-Version: 1.0.1
+Version: 1.0.2
 Section: Applications
 Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
 Author: Jesvi Store
 Description: A simple 25 minute focus timer.
 Installed-Size: 97
-Filename: io.github.gabiultra70cmd.jesvifocus_1.0.1_iphoneos-arm64.deb
-Size: 11428
-SHA256: eb326adba90b998068d22d7bb8108bb7c49833ae24d2a66d9c5b26019edf4e6e
-SHA512: 408a3d4dd83b11645746995c8aa5dcb46480c2adb5f51e56b490131a8ff9202e02d3c9e0ffc7e622df02443d17877463cd0d9826becd3439b8ac8522d8e42a07
+Filename: io.github.gabiultra70cmd.jesvifocus_1.0.2_iphoneos-arm64.deb
+Size: 11400
+SHA256: 6c74e717fcc2c6889736545a1abf60a2b7b5d3b9ff9fff6fef8a2bb66d460e74
+SHA512: 99381e4014e214c2f2c854a173de086a55bc6aa8d08988bd4df1e9724e8c316fd12f8aff651d1d26f4205611c536e63099ed2593c47bf7df7820b3bcdf493175
 
 Package: io.github.gabiultra70cmd.jesvidistance
 Name: Jesvi Distance
 Architecture: iphoneos-arm64
-Version: 1.0.1
+Version: 1.0.2
 Section: Applications
 Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
 Author: Jesvi Store
 Description: Convert kilometres to miles and metres offline.
 Installed-Size: 95
-Filename: io.github.gabiultra70cmd.jesvidistance_1.0.1_iphoneos-arm64.deb
-Size: 10196
-SHA256: 14c16b7255c400ace00b385316c80918a8e82c97853605189cb2804efa5b8270
-SHA512: 951a9da39e1f40b6aad259f43043322c6d7e86735b65051065f51884ad2ab50bc022ad3ed0692ba5165504b76c335ac05ee132303dec34bb0218eb2cead14db6
+Filename: io.github.gabiultra70cmd.jesvidistance_1.0.2_iphoneos-arm64.deb
+Size: 10208
+SHA256: 5ab3f5c83881b8af321153e00f76b5920b1aba4b8bf86422078d40caf472c1f8
+SHA512: 8a9bbc833095f06839c4ad2c9af28cd3e34d187fbb1db0647adbad8102bb36f57f61b79e1dce7539b24ee1c7d37fd84f69eac540db11728322635f763a4200ec
+
+Package: local.jesvi.z3s.statusbar14pro
+Name: Jesvi 14 Pro Status Bar
+Architecture: iphoneos-arm64
+Version: 1.0.1
+Section: Tweaks
+Maintainer: Jesvi Store <319070123+gabiultra70-cmd@users.noreply.github.com>
+Author: Jesvi Store
+Installed-Size: 8
+Description: iPhone 14 Pro layout for Jesvi iOS on the S20 Ultra with island=1.
+ Respring after installing or removing. Protects existing manual presets.
+Filename: local.jesvi.z3s.statusbar14pro_1.0.1_iphoneos-arm64.deb
+Size: 1172
+SHA256: ae4e4f330bda6baa304ff1ec0d76acf960af48e0db695bcfc0ba35500fb9831a
+SHA512: 4e4bea4729c1991c55e79af1a5c83da561c7f0fee85f0cada777e0aceb00c2fb968b4fef9690e4c5d900c8632825c29c622ec95a8448ec726ab425562bc6e512
 
